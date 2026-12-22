@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>版圖滿滿｜Full Canvas － 包月美編，需求丟 LINE 就好</title>
+<meta name="description" content="版圖滿滿 Full Canvas：固定月費的包月美編。社群貼文、短動畫、廣告素材，一件一件做，2 個工作天內交初稿。真人把關、AI 加速。">
+<meta property="og:title" content="版圖滿滿｜Full Canvas 包月美編">
+<meta property="og:description" content="固定月費・LINE 丟需求・2 個工作天內交初稿・可暫停">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fullcanvastw.com/">
+<meta property="og:image" content="https://fullcanvastw.com/assets/og.png">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://fullcanvastw.com/">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<!-- logo 為暫用版（方向 1 方格拼貼，程式繪製），定稿後換 assets/logo.svg、assets/og.png -->
+<style>
+  :root{
+    --ink:#1f2430; --sub:#5b6170; --bg:#fbf8f3; --card:#ffffff;
+    --accent:#e8603c; --accent2:#2f6f6a; --line:#06c755; --border:#ebe5db;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:var(--ink);background:var(--bg);line-height:1.7;font-size:16px}
+  a{color:inherit}
+  .wrap{max-width:720px;margin:0 auto;padding:0 20px}
+  header.top{position:sticky;top:0;z-index:10;background:rgba(251,248,243,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--border)}
+  header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+  .brand{font-weight:800;letter-spacing:.04em}
+  .brand small{font-weight:500;color:var(--sub);margin-left:6px;font-size:.8em}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:999px;padding:12px 22px;text-align:center}
+  .btn-line{background:var(--line);color:#fff}
+  .btn-ghost{border:2px solid var(--ink);color:var(--ink)}
+  .btn-sm{padding:7px 14px;font-size:.9em}
+  section{padding:48px 0}
+  h1{font-size:1.9rem;line-height:1.35;margin:.2em 0 .5em}
+  h2{font-size:1.45rem;margin:0 0 .8em}
+  h3{margin:.2em 0 .3em}
+  .hero{padding-top:40px}
+  .hero .tag{display:inline-block;background:#fff;border:1px solid var(--border);border-radius:999px;padding:4px 12px;font-size:.85em;color:var(--accent2);font-weight:700}
+  .hero p.lead{font-size:1.1rem;color:var(--sub)}
+  .hero .cta{display:flex;flex-direction:column;gap:10px;margin-top:20px}
+  .points{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px}
+  .points div{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px;font-size:.92em}
+  .points b{display:block;color:var(--accent);font-size:1.05em}
+  .plans{display:flex;flex-direction:column;gap:16px}
+  .plan{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:22px}
+  .plan.main{border:2px solid var(--accent);position:relative}
+  .plan.main::before{content:"主推";position:absolute;top:-12px;left:20px;background:var(--accent);color:#fff;font-size:.8em;font-weight:700;padding:2px 10px;border-radius:999px}
+  .price{font-size:1.9rem;font-weight:800}
+  .price{white-space:nowrap}
+  .price span{font-size:.5em;font-weight:500;color:var(--sub)}
+  .plan ul{padding-left:1.2em;margin:.6em 0 0}
+  .note{font-size:.88em;color:var(--sub)}
+  .steps{counter-reset:s;list-style:none;padding:0;margin:0}
+  .steps li{counter-increment:s;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px 14px 14px 58px;margin-bottom:10px;position:relative}
+  .steps li::before{content:counter(s);position:absolute;left:14px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--accent2);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+  .gallery{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .ph{aspect-ratio:4/5;border-radius:14px;background:repeating-linear-gradient(45deg,#f1ebe1,#f1ebe1 10px,#f7f2ea 10px,#f7f2ea 20px);border:1px dashed #cfc4b3;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--sub);font-size:.85em;padding:8px}
+  .ph.wide{aspect-ratio:9/16}
+  .yesno{display:grid;gap:12px}
+  .box{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px}
+  .box ul{margin:.3em 0 0;padding-left:1.2em}
+  details{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px 16px;margin-bottom:10px}
+  summary{font-weight:700;cursor:pointer}
+  details p{margin:.6em 0 0;color:var(--sub)}
+  .final{background:var(--ink);color:#fff;border-radius:22px;padding:30px 22px;text-align:center}
+  .final p{color:#d7d9de}
+  footer{padding:30px 0 90px;font-size:.85em;color:var(--sub);text-align:center}
+  .floatbar{position:fixed;left:0;right:0;bottom:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);border-top:1px solid var(--border);display:flex;gap:10px;z-index:20}
+  .floatbar .btn{flex:1}
+  .brand{display:flex;align-items:center;gap:8px}
+  .brand img{width:30px;height:30px}
+  .mock{aspect-ratio:4/5;border-radius:14px;overflow:hidden;position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:14px;color:#fff;font-size:.85em;box-shadow:0 2px 0 var(--border)}
+  .mock.tall{aspect-ratio:9/16}
+  .mock b{display:block;font-size:1.35em;line-height:1.25;letter-spacing:.02em}
+  .mock .kicker{position:absolute;top:12px;left:14px;font-size:.78em;font-weight:700;letter-spacing:.12em;opacity:.9}
+  .mock .badge{position:absolute;top:10px;right:10px;background:#fff;color:var(--ink);font-weight:800;border-radius:999px;padding:3px 9px;font-size:.8em}
+  .m1{background:linear-gradient(160deg,#6b4a3a,#2b1d17)}
+  .m1::after{content:"";position:absolute;left:50%;top:22%;width:46%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle at 40% 35%,#f3e3cf,#c99b6d 60%,#8a5a3a)}
+  .m2{background:linear-gradient(180deg,#f6c453,#e8603c)}
+  .m3{background:#fff;color:var(--ink);border:1px solid var(--border);justify-content:flex-start;padding-top:38px}
+  .m3 .kicker{color:var(--accent2)}
+  .m3 table{width:100%;border-collapse:collapse;font-size:.92em;margin-top:6px}
+  .m3 td{border-bottom:1px dashed var(--border);padding:5px 0}
+  .m3 td:last-child{text-align:right;font-weight:700}
+  .m4{background:linear-gradient(160deg,#cfe3d8,#2f6f6a)}
+  .m5{background:linear-gradient(160deg,#3c5a3f,#1d2b1f)}
+  .m6{background:linear-gradient(200deg,#1f2430,#e8603c)}
+  .m6 .play{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.9)}
+  .m6 .play::after{content:"";position:absolute;left:21px;top:16px;border-left:18px solid var(--ink);border-top:11px solid transparent;border-bottom:11px solid transparent}
+  .paybox{display:grid;gap:12px}
+  .paybox .box b{color:var(--accent2)}
+  @media (min-width:760px){
+    .paybox{grid-template-columns:1fr 1fr}
+    h1{font-size:2.4rem}
+    .hero .cta{flex-direction:row}
+    .points{grid-template-columns:repeat(4,1fr)}
+    .plans{display:grid;grid-template-columns:repeat(3,1fr)}
+    .price{font-size:1.6rem}
+    .gallery{grid-template-columns:repeat(3,1fr)}
+    .yesno{grid-template-columns:1fr 1fr}
+    .floatbar{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><img src="assets/logo.svg" alt="">版圖滿滿<small>Full Canvas</small></div>
+    <a class="btn btn-line btn-sm" href="#pay" data-line>LINE 詢問</a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <span class="tag">包月美編・真人把關、AI 加速</span>
+    <h1>每週要發的圖，<br>交給你的包月美編。</h1>
+    <p class="lead">固定月費，需求丟進 LINE，一件一件幫你做，<b>2 個工作天內交初稿</b>。不用養美編、不用每次重新找人報價。</p>
+    <div class="cta">
+      <a class="btn btn-line" href="#pay" data-line>LINE 問問看（傳「看方案」）</a>
+      <a class="btn btn-ghost" href="#plans">先看方案與價格</a>
+    </div>
+    <div class="points">
+      <div><b>固定月費</b>不按件算</div>
+      <div><b>2 工作天</b>內交初稿</div>
+      <div><b>每件 2 次修改</b>還想改就再排一件</div>
+      <div><b>可暫停</b>淡季先停</div>
+    </div>
+  </div>
+</section>
+
+<section id="who">
+  <div class="wrap">
+    <h2>適合這樣的店家</h2>
+    <div class="box">
+      <ul>
+        <li>每週都要發 IG／FB，但沒有專職美編</li>
+        <li>新品、節日活動、菜單、價目表一直在換</li>
+        <li>外送平台、網拍、官網 Banner 尺寸一堆，改到很煩</li>
+        <li>想要短動畫，但不想安排拍攝日</li>
+      </ul>
+      <p class="note">美業工作室、餐飲小店、手作與電商品牌、補習班、連鎖門市都適合。</p>
+    </div>
+  </div>
+</section>
+
+<section id="plans">
+  <div class="wrap">
+    <h2>方案與價格（月付）</h2>
+    <div class="plans">
+      <div class="plan main">
+        <h3>旗艦方案</h3>
+        <div class="price">NT$98,000<span>／月</span></div>
+        <ul>
+          <li>社群圖文<b>不限張</b>（同時做 2 件，做完接下一件）</li>
+          <li>優先排隊</li>
+          <li>短動畫 8 支／月</li>
+          <li>廣告素材多尺寸版本</li>
+          <li>每月內容規劃表＋貼文文案</li>
+          <li>每月數據月報（文字）</li>
+          <li>活動主視覺</li>
+        </ul>
+      </div>
+      <div class="plan">
+        <h3>標準方案</h3>
+        <div class="price">NT$48,000<span>／月</span></div>
+        <ul>
+          <li>社群圖文 30 張／月</li>
+          <li>短動畫 4 支／月</li>
+          <li>貼文文案</li>
+        </ul>
+      </div>
+      <div class="plan">
+        <h3>入門方案</h3>
+        <div class="price">NT$25,000<span>／月</span></div>
+        <ul>
+          <li>社群圖文 25 張／月</li>
+          <li>短動畫 1 支／月</li>
+        </ul>
+      </div>
+    </div>
+    <p class="note">三個方案都：2 個工作天內交初稿・每件含 2 次修改・不綁約・可暫停。付款方式見<a href="#pay">下方「怎麼付款」</a>。</p>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <h2>怎麼運作</h2>
+    <ol class="steps">
+      <li><b>加 LINE、選方案</b><br>傳「看方案」，確認適合哪一檔，轉帳後開始計算。</li>
+      <li><b>用需求單丟需求</b><br>用途、尺寸、要放的文字、參考圖。一則需求＝一件，可以一直排隊。</li>
+      <li><b>2 個工作天內交初稿</b><br>一件一件依序做（旗艦方案同時做 2 件、優先排隊），交件後自動接下一件。</li>
+      <li><b>修改、定稿、交檔</b><br>每件含 2 次修改；定稿後放進你的專屬雲端資料夾，LINE 通知你。</li>
+    </ol>
+    <p class="note">收件時間：週一至週五。假日收到的需求，從下一個工作天開始算。</p>
+  </div>
+</section>
+
+<section id="works">
+  <div class="wrap">
+    <h2>作品範例</h2>
+    <div class="gallery">
+      <div class="mock m1"><span class="kicker">NEW ARRIVAL</span><span class="badge">新品</span><b>冬季限定<br>黑糖肉桂拿鐵</b>巷口咖啡（示範）</div>
+      <div class="mock m2"><span class="kicker">SEASONAL</span><span class="badge">第二杯半價</span><b>冬日柚香<br>季節限定</b>好日茶飲（示範）</div>
+      <div class="mock m3"><span class="kicker">PRICE LIST</span><b>美甲價目表</b><table><tr><td>單色凝膠</td><td>$800</td></tr><tr><td>漸層／貓眼</td><td>$1,100</td></tr><tr><td>造型設計</td><td>$1,400 起</td></tr><tr><td>卸甲保養</td><td>$300</td></tr></table></div>
+      <div class="mock m4"><span class="kicker">GIFT SET</span><b>手工皂<br>聖誕禮盒</b>森日皂房（示範）</div>
+      <div class="mock m5"><span class="kicker">HIGH MOUNTAIN TEA</span><b>高山烏龍<br>150g 罐裝</b>山嵐茶行（示範）</div>
+      <div class="mock tall m6"><span class="kicker">15 SEC</span><span class="play"></span><b>短動畫<br>新品上市 15 秒</b>直式 9:16（示範）</div>
+    </div>
+    <p class="note">以上為版型示範，店名皆為虛構；實際作品依你的實拍照與品牌色製作。</p>
+  </div>
+</section>
+
+<section id="scope">
+  <div class="wrap">
+    <h2>做什麼、不做什麼</h2>
+    <div class="yesno">
+      <div class="box">
+        <h3>包月內可以排</h3>
+        <ul>
+          <li>IG／FB 貼文、輪播、限動</li>
+          <li>節日與檔期活動圖</li>
+          <li>菜單、價目表、DM（電子檔）</li>
+          <li>外送平台、網拍、官網 Banner</li>
+          <li>商品情境圖（用你的實拍照合成）</li>
+          <li>短動畫（依方案支數）</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>目前不做</h3>
+        <ul>
+          <li>到場拍攝、真人模特兒</li>
+          <li>名人或真實人物肖像、仿他牌商標</li>
+          <li>用 AI 憑空畫出你家商品（商品一定用實拍照）</li>
+          <li>印刷製作與寄送（只交電子檔）</li>
+          <li>網站開發、廣告投放代操、代發與代回留言</li>
+          <li>療效、保證效果等誇大文案</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2>常見問題</h2>
+    <details><summary>是 AI 做的嗎？</summary>
+      <p>我們的做法是「真人把關、AI 加速」：用 AI 加快出草稿的速度，再由真人挑選、排版、逐字核對文字、檢查細節後才交件。店名、價格、活動文字都由我們排版，不會有亂碼字。</p></details>
+    <details><summary>「不限張」是什麼意思？</summary>
+      <p>旗艦方案的社群圖文不設張數上限，同時做 2 件、優先排隊：交出一件初稿就接下一件，需求可以一直排隊。不是同時無限件、也不是當天交。</p></details>
+    <details><summary>多久交一件？</summary>
+      <p>每件 2 個工作天內交初稿（週一至週五收件）。</p></details>
+    <details><summary>可以改幾次？</summary>
+      <p>每件含 2 次修改。還想再調整，就當成一件新需求排進去，不另外收費（標準、入門方案會算一張額度）。</p></details>
+    <details><summary>可以暫停嗎？可以退費嗎？</summary>
+      <p>可以暫停，不提供退費。暫停期間剩下的天數會凍結；在 LINE 傳「恢復」後，從第 3 個工作天起恢復計算。每次最多暫停 60 天、一年最多 2 次；暫停前已送出的案件會先做完。</p></details>
+    <details><summary>有綁約嗎？</summary>
+      <p>不綁約，按月付。不續訂就不再收下個月的費用。</p></details>
+    <details><summary>做好的圖可以商用嗎？版權呢？</summary>
+      <p>交付的成品你可以拿去做商業使用（發文、廣告、店內、網拍）。Logo 類交件前我們會做相似度初篩，但不保證能註冊商標，建議自行查詢。</p></details>
+    <details><summary>發到 FB／IG 要注意什麼？</summary>
+      <p>寫實的 AI 動態或人物畫面，平台規定發文時要勾選 AI 內容標示，交件時我們會提醒你。</p></details>
+    <details><summary>商品圖怎麼做？</summary>
+      <p>請提供商品實拍照（手機拍、光線亮一點即可），我們用實拍照合成情境，交件前會和原照片比對形狀、顏色、標籤文字。</p></details>
+    <details><summary>怎麼付款？</summary>
+      <p>目前用銀行轉帳：加 LINE 確認方案後，我們提供轉帳資料，入帳後開始計算。刷卡等線上付款準備中。</p></details>
+  </div>
+</section>
+
+<section id="pay">
+  <div class="wrap">
+    <h2>怎麼付款</h2>
+    <div class="paybox">
+      <div class="box"><b>LINE 洽詢</b><p class="note" style="margin:.3em 0 0">先加 LINE 傳「看方案」，告訴我們店的類型和平常要發的圖，我們幫你確認適合哪一檔。</p></div>
+      <div class="box"><b>銀行轉帳</b><p class="note" style="margin:.3em 0 0">確認方案後提供轉帳資料，入帳當天起算第一個月。按月付、不綁約。</p></div>
+    </div>
+    <p class="note">線上刷卡付款準備中，開放後會更新在這裡。</p>
+    <p class="note" id="line-pending">LINE 官方帳號開通中，開通前可先私訊 IG <a href="https://www.instagram.com/fullcanvastw/">@fullcanvastw</a>。</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="final">
+      <h2>先丟一個需求問問看</h2>
+      <p>告訴我們你是哪一類的店、平常要發什麼圖，我們幫你看哪個方案適合。</p>
+      <a class="btn btn-line" href="#pay" data-line>加 LINE 詢問</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  版圖滿滿｜Full Canvas<br>
+  收件時間：週一至週五<br>
+  © 2026 版圖滿滿 Full Canvas
+</footer>
+
+<div class="floatbar">
+  <a class="btn btn-ghost btn-sm" href="#plans">看方案</a>
+  <a class="btn btn-line btn-sm" href="#pay" data-line>LINE 詢問</a>
+</div>
+
+<script>
+/* 上線設定：LINE 官方帳號開通後，把下面換成 https://line.me/R/ti/p/@你的ID */
+var LINE_URL = "";
+if (LINE_URL) {
+  document.querySelectorAll("a[data-line]").forEach(function(a){ a.href = LINE_URL; a.target = "_blank"; a.rel = "noopener"; });
+  var p = document.getElementById("line-pending"); if (p) p.remove();
+}
+</script>
+</body>
+</html>
