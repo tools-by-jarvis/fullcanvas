@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="版圖滿滿 Full Canvas">
+  <rect x="4" y="4" width="112" height="112" rx="22" fill="#fbf8f3" stroke="#1f2430" stroke-width="6"/>
+  <g>
+    <rect x="18" y="18" width="24" height="24" rx="5" fill="#e8603c"/>
+    <rect x="48" y="18" width="24" height="24" rx="5" fill="#e9b949"/>
+    <rect x="78" y="18" width="24" height="24" rx="5" fill="#2f6f6a"/>
+    <rect x="18" y="48" width="24" height="24" rx="5" fill="#2f6f6a"/>
+    <rect x="48" y="48" width="24" height="24" rx="5" fill="#f08a6c"/>
+    <rect x="78" y="48" width="24" height="24" rx="5" fill="#e8603c"/>
+    <rect x="18" y="78" width="24" height="24" rx="5" fill="#e9b949"/>
+    <rect x="48" y="78" width="24" height="24" rx="5" fill="#e8603c"/>
+    <rect x="78" y="78" width="24" height="24" rx="5" fill="none" stroke="#1f2430" stroke-width="3" stroke-dasharray="4 3"/>
+    <path d="M90 84v12M84 90h12" stroke="#1f2430" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</svg>
